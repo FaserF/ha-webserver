@@ -1,5 +1,11 @@
 # Hermes Fleet Configuration
 type: ha-integration
+
+ha_integration:
+  domain: webserver_app
+  categories:
+    - computers_network.nas_servers
+    - computers_network.monitoring
 profile: full
 openhands:
   enabled: true

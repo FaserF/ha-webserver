@@ -1,17 +1,19 @@
 # Webserver App (for Home Assistant)
 
+<!-- ha-marketplace:exclude-start -->
 [![GitHub Release](https://img.shields.io/github/release/FaserF/ha-webserver.svg?style=flat-square)](https://github.com/FaserF/ha-webserver/releases)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-webserver/latest/webserver_app.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-webserver/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-webserver.svg?style=flat-square)](LICENSE)
 [![hacs](https://img.shields.io/badge/HACS-custom-orange.svg?style=flat-square)](https://hacs.xyz)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=webserver_app)
 [![CI Orchestrator](https://github.com/FaserF/ha-webserver/actions/workflows/ci-orchestrator.yml/badge.svg)](https://github.com/FaserF/ha-webserver/actions/workflows/ci-orchestrator.yml)
+<!-- ha-marketplace:exclude-end -->
 
 A native, lightweight Home Assistant integration designed to monitor and manage Apache2 and Nginx webserver add-ons. Automatically track operational metrics, monitor SSL certificate expiration, parse error logs, and restart add-ons directly from your Home Assistant dashboard.
 
 > [!IMPORTANT]
 > **Repository Migration Notice**  
-> This integration originally resided within the [FaserF/hassio-addons](https://github.com/FaserF/hassio-addons) repository. It has been migrated to this dedicated repository (`ha-webserver`) to facilitate cleaner release versioning, HACS updates via release zips, and independent development.
+> This integration originally resided within the [FaserF/hassio-addons](https://github.com/FaserF/hassio-addons) repository. It has been migrated to this dedicated repository (`ha-webserver`) to facilitate cleaner release versioning, Home Assistant Marketplace (fka HACS) updates via release zips, and independent development.
 
 ---
 
@@ -82,17 +84,19 @@ A native, lightweight Home Assistant integration designed to monitor and manage 
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
 ## 📦 Installation
 
-### HACS (Recommended)
+### Home Assistant Marketplace (fka HACS) (Recommended)
 
-1. Open **HACS** inside Home Assistant.
+1. Open **Home Assistant Marketplace (fka HACS)** inside Home Assistant.
 2. Click the three dots in the top right corner and select **Custom repositories**.
 3. Add `FaserF/ha-webserver` as an **Integration** repository.
 4. Search for **Webserver App** and click **Download**.
 5. Restart Home Assistant.
 
 ---
+<!-- ha-marketplace:exclude-end -->
 
 ## ⚙️ Configuration
 

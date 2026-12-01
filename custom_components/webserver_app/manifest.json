@@ -1,6 +1,10 @@
 {
   "domain": "webserver_app",
   "name": "Webserver App",
+  "categories": [
+    "computers_network.nas_servers",
+    "computers_network.monitoring"
+  ],
   "codeowners": [
     "@FaserF"
   ],
@@ -12,6 +16,6 @@
   "integration_type": "hub",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/FaserF/ha-webserver/issues",
-  "version": "1.1.1-dev0",
-  "quality_scale": "platinum"
+  "quality_scale": "platinum",
+  "version": "1.1.1-dev0"
 }
