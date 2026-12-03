@@ -75,12 +75,13 @@ class WebserverAppSensor(
         except Exception:
             config_url = f"homeassistant://hassio/addon/{self.addon_slug}"
 
+        data = coordinator.data or {}
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, self.addon_slug)},
             name=self.addon_slug,
             manufacturer="FaserF",
-            model=coordinator.data.get("name") or "Apache2/Nginx HA App",
-            sw_version=coordinator.data.get("version"),
+            model=data.get("name") or "Apache2/Nginx HA App",
+            sw_version=data.get("version"),
             configuration_url=config_url,
         )
 
