@@ -7,6 +7,8 @@ import logging
 from typing import Any, cast
 
 import voluptuous as vol
+from aiohasupervisor import SupervisorError
+from homeassistant.components.hassio import get_supervisor_client
 from homeassistant.config_entries import (
     ConfigEntry,
     ConfigFlow,
@@ -14,7 +16,6 @@ from homeassistant.config_entries import (
     OptionsFlow,
 )
 from homeassistant.helpers import config_validation as cv
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.service_info.hassio import HassioServiceInfo
 
 from .const import (
@@ -24,7 +25,6 @@ from .const import (
     DOMAIN,
     SUPPORTED_ADDON_SLUGS,
 )
-from .utils import get_supervisor_token
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -50,40 +50,42 @@ class WebserverAppConfigFlow(ConfigFlow, domain=DOMAIN):
             self._addon_slug = user_input[CONF_ADDON_SLUG]
             self._port = user_input[CONF_PORT]
 
-            token = get_supervisor_token(self.hass)
-            session = async_get_clientsession(self.hass)
-            headers = {"X-Supervisor-Token": token} if token else {}
+            supervisor = get_supervisor_client(self.hass)
             target_slug = self._addon_slug
 
             try:
-                url = f"http://supervisor/addons/{target_slug}/info"
                 async with asyncio.timeout(10):
-                    resp = await session.get(url, headers=headers)
-                    if resp.status == 404:
-                        list_resp = await session.get(
-                            "http://supervisor/addons", headers=headers
+                    try:
+                        info = await supervisor.addons.addon_info(target_slug)
+                    except SupervisorError:
+                        base_slug = target_slug.split("_", 1)[-1]
+                        addons = await supervisor.addons.list()
+                        matched = next(
+                            (
+                                a.slug
+                                for a in addons
+                                if a.slug == target_slug
+                                or a.slug.endswith(f"_{target_slug}")
+                                or a.slug.endswith(f"_{base_slug}")
+                                or a.slug == base_slug
+                            ),
+                            None,
                         )
-                        if list_resp.status == 200:
-                            list_res = await list_resp.json()
-                            addons = list_res.get("data", {}).get("addons", [])
-                            for addon in addons:
-                                s = addon.get("slug", "")
-                                if s.endswith(f"_{target_slug}") or s == target_slug:
-                                    target_slug = s
-                                    url = f"http://supervisor/addons/{target_slug}/info"
-                                    resp = await session.get(url, headers=headers)
-                                    break
+                        if not matched:
+                            raise
+                        target_slug = matched
+                        info = await supervisor.addons.addon_info(target_slug)
 
-                    if resp.status == 200:
-                        info_res = await resp.json()
-                        state = info_res.get("data", {}).get("state")
-                        if state != "started":
-                            errors["base"] = "cannot_connect"
-                        else:
-                            user_input[CONF_ADDON_SLUG] = target_slug
-                            self._addon_slug = target_slug
-                    else:
+                    state = (
+                        info.state.value
+                        if hasattr(info.state, "value")
+                        else str(info.state)
+                    )
+                    if state != "started":
                         errors["base"] = "cannot_connect"
+                    else:
+                        user_input[CONF_ADDON_SLUG] = target_slug
+                        self._addon_slug = target_slug
             except Exception as err:
                 _LOGGER.debug("Error validating addon reachability: %s", err)
                 errors["base"] = "cannot_connect"
@@ -99,51 +101,24 @@ class WebserverAppConfigFlow(ConfigFlow, domain=DOMAIN):
         detected_addons = []
         _LOGGER.debug("ConfigFlow: Starting detection")
 
-        token = get_supervisor_token(self.hass)
-        if not token:
-            _LOGGER.debug("ConfigFlow: NO SUPERVISOR_TOKEN found")
-
         try:
-            session = async_get_clientsession(self.hass)
-            headers = {"X-Supervisor-Token": token} if token else {}
-
+            supervisor = get_supervisor_client(self.hass)
             async with asyncio.timeout(10):
+                addons = await supervisor.addons.list()
                 _LOGGER.debug(
-                    "ConfigFlow: Calling Supervisor API http://supervisor/addons"
+                    "ConfigFlow: Supervisor API returned %s addons", len(addons)
                 )
-                resp = await session.get("http://supervisor/addons", headers=headers)
-                _LOGGER.debug("ConfigFlow: Supervisor API status: %s", resp.status)
-                if resp.status == 200:
-                    result = await resp.json()
-                    data_node = result.get("data", result)
-                    addons = data_node.get("addons", [])
 
-                    _LOGGER.debug(
-                        "ConfigFlow: Supervisor API returned %s addons", len(addons)
-                    )
-
-                    for addon in addons:
-                        slug = addon.get("slug", "")
-                        is_installed = addon.get("installed", False)
-
-                        # Match if any supported slug is in the addon slug
-                        # We only match if the slug ends with the supported slug (e.g. local_apache2)
-                        # or if it is exactly the supported slug.
-                        for supported in SUPPORTED_ADDON_SLUGS:
-                            if (
-                                slug == supported or slug.endswith(f"_{supported}")
-                            ) and is_installed:
-                                _LOGGER.debug(
-                                    "ConfigFlow: Detected installed supported addon: %s",
-                                    slug,
-                                )
-                                detected_addons.append(slug)
-                                break
-                else:
-                    _LOGGER.debug(
-                        "ConfigFlow: Failed to fetch addons from Supervisor: %s",
-                        resp.status,
-                    )
+                for addon in addons:
+                    slug = addon.slug
+                    for supported in SUPPORTED_ADDON_SLUGS:
+                        if slug == supported or slug.endswith(f"_{supported}"):
+                            _LOGGER.debug(
+                                "ConfigFlow: Detected installed supported addon: %s",
+                                slug,
+                            )
+                            detected_addons.append(slug)
+                            break
         except Exception as err:
             _LOGGER.debug("ConfigFlow: Exception in detection: %s", err)
 
