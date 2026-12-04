@@ -234,8 +234,11 @@ class WebserverAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """Fetch and parse addon logs for errors."""
         supervisor = get_supervisor_client(self.hass)
         try:
+            addon_logs_fn = getattr(supervisor.addons, "addon_logs", None)
+            if addon_logs_fn is None:
+                return
             async with asyncio.timeout(5):
-                logs = await supervisor.addons.addon_logs(self.addon_slug)
+                logs = await addon_logs_fn(self.addon_slug)
             error_lines = []
             warning_lines = []
             for line in logs.splitlines():

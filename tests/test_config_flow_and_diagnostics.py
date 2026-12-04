@@ -21,23 +21,16 @@ from custom_components.webserver_app.diagnostics import (
 
 async def test_config_flow_user_and_options_forms(hass: HomeAssistant) -> None:
     """Verify user and options flows render forms cleanly without errors."""
-    mock_resp = MagicMock()
-    mock_resp.status = 401
-    mock_session = MagicMock()
-    mock_session.get = AsyncMock(return_value=mock_resp)
+    mock_supervisor = MagicMock()
+    mock_supervisor.addons.list = AsyncMock(return_value=[])
+    mock_supervisor.addons.addon_info = AsyncMock(side_effect=Exception("not found"))
 
     flow = WebserverAppConfigFlow()
     flow.hass = hass
 
-    with (
-        patch(
-            "custom_components.webserver_app.config_flow.get_supervisor_token",
-            return_value="test-token",
-        ),
-        patch(
-            "custom_components.webserver_app.config_flow.async_get_clientsession",
-            return_value=mock_session,
-        ),
+    with patch(
+        "custom_components.webserver_app.config_flow.get_supervisor_client",
+        return_value=mock_supervisor,
     ):
         result = await flow.async_step_user()
 
