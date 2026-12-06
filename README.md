@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/github/license/FaserF/ha-webserver.svg?style=flat-square)](LICENSE)
 [![hacs](https://img.shields.io/badge/HACS-custom-orange.svg?style=flat-square)](https://hacs.xyz)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=webserver_app)
-[![CI Orchestrator](https://github.com/FaserF/ha-webserver/actions/workflows/ci-orchestrator.yml/badge.svg)](https://github.com/FaserF/ha-webserver/actions/workflows/ci-orchestrator.yml)
+[![CI](https://github.com/FaserF/ha-webserver/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-webserver/actions/workflows/ci.yml)
 <!-- ha-marketplace:exclude-end -->
 
 A native, lightweight Home Assistant integration designed to monitor and manage Apache2 and Nginx webserver add-ons. Automatically track operational metrics, monitor SSL certificate expiration, parse error logs, and restart add-ons directly from your Home Assistant dashboard.
@@ -41,8 +41,8 @@ A native, lightweight Home Assistant integration designed to monitor and manage 
 | **Home Assistant Green & Offizielle Smart-Home-Hardware** | Empfohlene Hardware-Basis für lokale Home Assistant Integrationen | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/ha-hardware) |
 | **Home Assistant Connect ZBT-1 (Zigbee / Thread)** | Lokales Zigbee2MQTT, ZHA & Matter-over-Thread Funknetz | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/ha-zigbee) |
 
-
 ---
+
 ## 🧭 Quick Links
 
 | | | |
@@ -111,6 +111,7 @@ Alternatively, go to **Settings > Devices & Services**, click **Add Integration*
 ## 🧑‍💻 Development
 
 ### Setup Environment
+
 This integration is developed using standard Home Assistant custom component testing tooling.
 
 ```bash
