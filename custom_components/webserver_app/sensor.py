@@ -103,7 +103,7 @@ class WebserverAppStatusSensor(WebserverAppSensor):
     @property
     def native_value(self) -> str | None:
         """Return the status of the addon."""
-        return self.coordinator.data.get("state")
+        return (self.coordinator.data or {}).get("state")
 
 
 class WebserverAppSSLExpirySensor(WebserverAppSensor):
