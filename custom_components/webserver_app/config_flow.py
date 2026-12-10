@@ -29,6 +29,12 @@ from .const import (
 _LOGGER = logging.getLogger(__name__)
 
 
+def _base_addon_slug(slug: str) -> str:
+    """Return normalized base addon slug without repository prefix or -edge suffix."""
+    base = slug.split("_", 1)[-1]
+    return base.removesuffix("-edge")
+
+
 class WebserverAppConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle a config flow for Webserver App."""
 
@@ -159,8 +165,61 @@ class WebserverAppConfigFlow(ConfigFlow, domain=DOMAIN):
         if not matched_slug:
             return self.async_abort(reason="not_supported")
 
+        config = getattr(discovery_info, "config", None) or {}
+        self._port = int(config.get("port", DEFAULT_PORT))
         self._addon_slug = matched_slug
-        await self.async_set_unique_id(f"{matched_slug}_{DEFAULT_PORT}")
+        discovery_uuid = getattr(discovery_info, "uuid", None)
+
+        installed_slugs: set[str] | None = None
+        try:
+            supervisor = get_supervisor_client(self.hass)
+            async with asyncio.timeout(10):
+                addons = await supervisor.addons.list()
+                installed_slugs = {a.slug for a in addons}
+        except Exception as err:
+            _LOGGER.debug("Could not list installed addons during discovery: %s", err)
+
+        discovered_base = _base_addon_slug(matched_slug)
+        for entry in self._async_current_entries():
+            entry_slug = entry.data.get(CONF_ADDON_SLUG, "")
+            entry_port = entry.data.get(CONF_PORT, DEFAULT_PORT)
+            hassio_keys = (
+                entry.discovery_keys.get("hassio", ())
+                if getattr(entry, "discovery_keys", None)
+                else ()
+            )
+            uuid_matched = bool(
+                discovery_uuid
+                and any(getattr(k, "key", None) == discovery_uuid for k in hassio_keys)
+            )
+            if (
+                entry_slug == matched_slug and entry_port == self._port
+            ) or uuid_matched:
+                return self.async_abort(reason="already_configured")
+
+            if (
+                _base_addon_slug(entry_slug) == discovered_base
+                and entry_port == self._port
+                and (installed_slugs is None or entry_slug not in installed_slugs)
+            ):
+                new_data = {**entry.data, CONF_ADDON_SLUG: matched_slug}
+                new_title = (
+                    f"Webserver ({matched_slug})"
+                    if entry.title == f"Webserver ({entry_slug})"
+                    else entry.title
+                )
+                self.hass.config_entries.async_update_entry(
+                    entry,
+                    data=new_data,
+                    unique_id=f"{matched_slug}_{entry_port}",
+                    title=new_title,
+                )
+                self.hass.async_create_task(
+                    self.hass.config_entries.async_reload(entry.entry_id)
+                )
+                return self.async_abort(reason="already_configured")
+
+        await self.async_set_unique_id(f"{matched_slug}_{self._port}")
         self._abort_if_unique_id_configured()
 
         return await self.async_step_hassio_confirm()
@@ -174,7 +233,7 @@ class WebserverAppConfigFlow(ConfigFlow, domain=DOMAIN):
                 title=f"Webserver ({self._addon_slug})",
                 data={
                     CONF_ADDON_SLUG: self._addon_slug,
-                    CONF_PORT: DEFAULT_PORT,
+                    CONF_PORT: self._port,
                 },
             )
 

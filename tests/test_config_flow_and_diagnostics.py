@@ -79,3 +79,48 @@ async def test_diagnostics_uses_device_registry_helper(hass: HomeAssistant) -> N
     assert diag["config_entry"]["data"]["token"] == "**REDACTED**"
     assert len(diag["registry_debug"]["devices"]) == 1
     assert diag["registry_debug"]["devices"][0]["name"] == "Apache2"
+
+
+async def test_hassio_discovery_migrates_replaced_repo_slug(
+    hass: HomeAssistant,
+) -> None:
+    """Verify hassio discovery migrates an existing entry when repo slug changed."""
+    from types import SimpleNamespace
+
+    existing = MockConfigEntry(
+        domain=DOMAIN,
+        title="Webserver (edfe50eb_nginx)",
+        data={CONF_ADDON_SLUG: "edfe50eb_nginx", CONF_PORT: 80},
+        unique_id="edfe50eb_nginx_80",
+        entry_id="existing_webserver_entry",
+    )
+    existing.add_to_hass(hass)
+    hass.config_entries.async_entries = lambda domain=None, include_ignore=None: [
+        existing
+    ]
+
+    mock_supervisor = MagicMock()
+    mock_supervisor.addons.list = AsyncMock(
+        return_value=[SimpleNamespace(slug="605cee21_nginx")]
+    )
+
+    flow = WebserverAppConfigFlow()
+    flow.hass = hass
+    discovery_info = SimpleNamespace(slug="605cee21_nginx", uuid="new-uuid", config={})
+
+    with (
+        patch(
+            "custom_components.webserver_app.config_flow.get_supervisor_client",
+            return_value=mock_supervisor,
+        ),
+        patch.object(
+            hass.config_entries, "async_reload", new=AsyncMock(return_value=True)
+        ),
+    ):
+        result = await flow.async_step_hassio(discovery_info)  # type: ignore[arg-type]
+
+    assert result["type"] == FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert existing.data == {CONF_ADDON_SLUG: "605cee21_nginx", CONF_PORT: 80}
+    assert existing.unique_id == "605cee21_nginx_80"
+    assert existing.title == "Webserver (605cee21_nginx)"

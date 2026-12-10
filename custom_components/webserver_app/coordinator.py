@@ -14,7 +14,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .const import CONF_ADDON_SLUG, DOMAIN
+from .const import CONF_ADDON_SLUG, CONF_PORT, DEFAULT_PORT, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -94,7 +94,21 @@ class WebserverAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         matched_slug,
                         self.addon_slug,
                     )
+                    old_slug = self.addon_slug
                     self.addon_slug = matched_slug
+                    entry_port = self.entry.data.get(CONF_PORT, DEFAULT_PORT)
+                    new_data = {**self.entry.data, CONF_ADDON_SLUG: matched_slug}
+                    new_title = (
+                        f"Webserver ({matched_slug})"
+                        if self.entry.title == f"Webserver ({old_slug})"
+                        else self.entry.title
+                    )
+                    self.hass.config_entries.async_update_entry(
+                        self.entry,
+                        data=new_data,
+                        unique_id=f"{matched_slug}_{entry_port}",
+                        title=new_title,
+                    )
                     addon_info = await supervisor.addons.addon_info(self.addon_slug)
 
             state = (
