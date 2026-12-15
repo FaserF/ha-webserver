@@ -2,19 +2,19 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import aiohttp
-import async_timeout
+from aiohasupervisor import SupervisorError
+from homeassistant.components.hassio import get_supervisor_client
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .const import CONF_ADDON_SLUG, DOMAIN
-from .utils import get_supervisor_token
+from .const import CONF_ADDON_SLUG, CONF_PORT, DEFAULT_PORT, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -66,67 +66,71 @@ class WebserverAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def _async_update_data(self) -> dict[str, Any]:
         """Fetch data from the addon and webserver."""
-        token = get_supervisor_token(self.hass)
-        session = async_get_clientsession(self.hass)
-        headers = {"X-Supervisor-Token": token} if token else {}
-
+        supervisor = get_supervisor_client(self.hass)
         data: dict[str, Any] = {}
         try:
-            # 1. Fetch Addon Info via Supervisor API
-            url = f"http://supervisor/addons/{self.addon_slug}/info"
-            async with async_timeout.timeout(10):
-                resp = await session.get(url, headers=headers)
-                if resp.status == 404:
-                    _LOGGER.debug(
-                        "Addon %s returned 404, attempting auto-discovery of local addon slug prefix",
+            # 1. Fetch Addon Info via Supervisor UNIX socket client
+            async with asyncio.timeout(10):
+                try:
+                    addon_info = await supervisor.addons.addon_info(self.addon_slug)
+                except SupervisorError:
+                    base_slug = self.addon_slug.split("_", 1)[-1]
+                    addons = await supervisor.addons.list()
+                    matched_slug = next(
+                        (
+                            addon.slug
+                            for addon in addons
+                            if addon.slug == self.addon_slug
+                            or addon.slug.endswith(f"_{self.addon_slug}")
+                            or addon.slug.endswith(f"_{base_slug}")
+                            or addon.slug == base_slug
+                        ),
+                        None,
+                    )
+                    if not matched_slug:
+                        raise
+                    _LOGGER.info(
+                        "Auto-discovered installed slug '%s' matching target '%s'",
+                        matched_slug,
                         self.addon_slug,
                     )
-                    list_resp = await session.get(
-                        "http://supervisor/addons", headers=headers
+                    old_slug = self.addon_slug
+                    self.addon_slug = matched_slug
+                    entry_port = self.entry.data.get(CONF_PORT, DEFAULT_PORT)
+                    new_data = {**self.entry.data, CONF_ADDON_SLUG: matched_slug}
+                    new_title = (
+                        f"Webserver ({matched_slug})"
+                        if self.entry.title == f"Webserver ({old_slug})"
+                        else self.entry.title
                     )
-                    if list_resp.status == 200:
-                        list_res = await list_resp.json()
-                        addons = list_res.get("data", {}).get("addons", [])
-                        for addon in addons:
-                            s = addon.get("slug", "")
-                            if (
-                                s.endswith(f"_{self.addon_slug}")
-                                or s == self.addon_slug
-                            ):
-                                _LOGGER.info(
-                                    "Auto-discovered installed slug '%s' matching target '%s'",
-                                    s,
-                                    self.addon_slug,
-                                )
-                                self.addon_slug = s
-                                url = f"http://supervisor/addons/{self.addon_slug}/info"
-                                resp = await session.get(url, headers=headers)
-                                break
+                    self.hass.config_entries.async_update_entry(
+                        self.entry,
+                        data=new_data,
+                        unique_id=f"{matched_slug}_{entry_port}",
+                        title=new_title,
+                    )
+                    addon_info = await supervisor.addons.addon_info(self.addon_slug)
 
-                if resp.status != 200:
-                    raise UpdateFailed(f"Failed to fetch addon info: {resp.status}")
-
-                result = await resp.json()
-                addon_info = result.get("data", {})
-
-            if not addon_info:
-                raise UpdateFailed(
-                    f"Addon {self.addon_slug} not found in Supervisor response"
-                )
-
+            state = (
+                addon_info.state.value
+                if hasattr(addon_info.state, "value")
+                else str(addon_info.state)
+            )
             data.update(
                 {
-                    "name": addon_info.get("name"),
-                    "version": addon_info.get("version"),
-                    "state": addon_info.get("state"),
-                    "update_available": addon_info.get("update_available"),
+                    "name": addon_info.name,
+                    "version": addon_info.version,
+                    "state": state,
+                    "update_available": addon_info.update_available,
                     "slug": self.addon_slug,
-                    "ip_address": addon_info.get("ip_address"),
+                    "ip_address": (
+                        str(addon_info.ip_address) if addon_info.ip_address else None
+                    ),
                 }
             )
 
             # 2. SSL Expiry Check
-            options = addon_info.get("options", {})
+            options = addon_info.options or {}
             ssl_enabled = options.get("ssl", False)
             data["ssl_enabled"] = ssl_enabled
             if ssl_enabled:
@@ -159,7 +163,7 @@ class WebserverAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         hostname = data.get("ip_address") or self.addon_slug.replace("_", "-")
 
         try:
-            async with async_timeout.timeout(5):
+            async with asyncio.timeout(5):
                 async with aiohttp.ClientSession() as session:
                     if "nginx" in self.addon_slug:
                         # Nginx (port 8080 as configured in nginx.sh)
@@ -242,37 +246,32 @@ class WebserverAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def _fetch_addon_logs(self, data: dict[str, Any]) -> None:
         """Fetch and parse addon logs for errors."""
-        token = get_supervisor_token(self.hass)
-        session = async_get_clientsession(self.hass)
-        headers = {"X-Supervisor-Token": token} if token else {}
-
+        supervisor = get_supervisor_client(self.hass)
         try:
-            # Supervisor API URL for logs
-            url = f"http://supervisor/addons/{self.addon_slug}/logs"
+            addon_logs_fn = getattr(supervisor.addons, "addon_logs", None)
+            if addon_logs_fn is None:
+                return
+            async with asyncio.timeout(5):
+                logs = await addon_logs_fn(self.addon_slug)
+            error_lines = []
+            warning_lines = []
+            for line in logs.splitlines():
+                if line in self._dismissed_logs:
+                    continue
+                lower_line = line.lower()
+                if "error" in lower_line:
+                    error_lines.append(line)
+                elif (
+                    "warning" in lower_line
+                    or "warn " in lower_line
+                    or "warn:" in lower_line
+                ):
+                    warning_lines.append(line)
 
-            async with async_timeout.timeout(5):
-                resp = await session.get(url, headers=headers)
-                if resp.status == 200:
-                    logs = await resp.text()
-                    error_lines = []
-                    warning_lines = []
-                    for line in logs.splitlines():
-                        if line in self._dismissed_logs:
-                            continue
-                        lower_line = line.lower()
-                        if "error" in lower_line:
-                            error_lines.append(line)
-                        elif (
-                            "warning" in lower_line
-                            or "warn " in lower_line
-                            or "warn:" in lower_line
-                        ):
-                            warning_lines.append(line)
-
-                    data["log_errors"] = len(error_lines)
-                    data["log_errors_list"] = error_lines[-10:]  # Keep last 10
-                    data["log_warnings"] = len(warning_lines)
-                    data["log_warnings_list"] = warning_lines[-10:]  # Keep last 10
+            data["log_errors"] = len(error_lines)
+            data["log_errors_list"] = error_lines[-10:]  # Keep last 10
+            data["log_warnings"] = len(warning_lines)
+            data["log_warnings_list"] = warning_lines[-10:]  # Keep last 10
 
             # 4. PHP Version (Optional)
             if data["state"] == "started":

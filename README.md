@@ -6,14 +6,14 @@
 [![License](https://img.shields.io/github/license/FaserF/ha-webserver.svg?style=flat-square)](LICENSE)
 [![hacs](https://img.shields.io/badge/HACS-custom-orange.svg?style=flat-square)](https://hacs.xyz)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=webserver_app)
-[![CI Orchestrator](https://github.com/FaserF/ha-webserver/actions/workflows/ci-orchestrator.yml/badge.svg)](https://github.com/FaserF/ha-webserver/actions/workflows/ci-orchestrator.yml)
+[![CI](https://github.com/FaserF/ha-webserver/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-webserver/actions/workflows/ci.yml)
 <!-- ha-marketplace:exclude-end -->
 
 A native, lightweight Home Assistant integration designed to monitor and manage Apache2 and Nginx webserver add-ons. Automatically track operational metrics, monitor SSL certificate expiration, parse error logs, and restart add-ons directly from your Home Assistant dashboard.
 
 > [!IMPORTANT]
 > **Repository Migration Notice**  
-> This integration originally resided within the [FaserF/hassio-addons](https://github.com/FaserF/hassio-addons) repository. It has been migrated to this dedicated repository (`ha-webserver`) to facilitate cleaner release versioning, HACS updates via release zips, and independent development.
+> This integration originally resided within the [FaserF/hassio-addons](https://github.com/FaserF/hassio-addons) repository. It has been migrated to this dedicated repository (`ha-webserver`) to facilitate cleaner release versioning, Home Assistant Marketplace (fka HACS) updates via release zips, and independent development.
 
 ---
 
@@ -41,8 +41,8 @@ A native, lightweight Home Assistant integration designed to monitor and manage 
 | **Home Assistant Green & Offizielle Smart-Home-Hardware** | Empfohlene Hardware-Basis für lokale Home Assistant Integrationen | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/ha-hardware) |
 | **Home Assistant Connect ZBT-1 (Zigbee / Thread)** | Lokales Zigbee2MQTT, ZHA & Matter-over-Thread Funknetz | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/ha-zigbee) |
 
-
 ---
+
 ## 🧭 Quick Links
 
 | | | |
@@ -84,17 +84,19 @@ A native, lightweight Home Assistant integration designed to monitor and manage 
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
 ## 📦 Installation
 
-### HACS (Recommended)
+### Home Assistant Marketplace (fka HACS) (Recommended)
 
-1. Open **HACS** inside Home Assistant.
+1. Open **Home Assistant Marketplace (fka HACS)** inside Home Assistant.
 2. Click the three dots in the top right corner and select **Custom repositories**.
 3. Add `FaserF/ha-webserver` as an **Integration** repository.
 4. Search for **Webserver App** and click **Download**.
 5. Restart Home Assistant.
 
 ---
+<!-- ha-marketplace:exclude-end -->
 
 ## ⚙️ Configuration
 
@@ -109,6 +111,7 @@ Alternatively, go to **Settings > Devices & Services**, click **Add Integration*
 ## 🧑‍💻 Development
 
 ### Setup Environment
+
 This integration is developed using standard Home Assistant custom component testing tooling.
 
 ```bash

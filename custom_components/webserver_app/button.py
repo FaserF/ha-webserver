@@ -1,17 +1,16 @@
 import logging
 
 from homeassistant.components.button import ButtonEntity
+from homeassistant.components.hassio import get_supervisor_client
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
 from .coordinator import WebserverAppDataUpdateCoordinator
-from .utils import get_supervisor_token
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -52,20 +51,10 @@ class WebserverAppReloadButton(
         """Handle the button press."""
         _LOGGER.info("Reload requested for addon %s", self.addon_slug)
 
-        token = get_supervisor_token(self.coordinator.hass)
-        session = async_get_clientsession(self.coordinator.hass)
-        headers = {"X-Supervisor-Token": token} if token else {}
-
-        url = f"http://supervisor/addons/{self.addon_slug}/restart"
-
+        supervisor = get_supervisor_client(self.coordinator.hass)
         try:
-            async with session.post(url, headers=headers) as resp:
-                if resp.status != 200:
-                    _LOGGER.error(
-                        "Failed to restart addon %s: %s", self.addon_slug, resp.status
-                    )
-                else:
-                    _LOGGER.info("Addon %s restart signal sent", self.addon_slug)
+            await supervisor.addons.restart_addon(self.addon_slug)
+            _LOGGER.info("Addon %s restart signal sent", self.addon_slug)
         except Exception as err:
             _LOGGER.error("Error calling Supervisor API for restart: %s", err)
 

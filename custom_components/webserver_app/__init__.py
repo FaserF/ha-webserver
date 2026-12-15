@@ -10,6 +10,7 @@ from homeassistant.core import HomeAssistant
 from . import config_flow  # noqa: F401
 from .const import DOMAIN
 from .coordinator import WebserverAppDataUpdateCoordinator
+from .ha_sentinel_discovery import async_register_with_ha_sentinel
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -19,13 +20,22 @@ PLATFORMS = ["sensor", "button"]
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Webserver App from a config entry."""
     coordinator = WebserverAppDataUpdateCoordinator(hass, entry)
-    await coordinator.async_config_entry_first_refresh()
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(async_reload_entry))
+    entry.async_create_background_task(
+        hass,
+        coordinator.async_refresh(),
+        f"{DOMAIN}_first_refresh_{entry.entry_id}",
+    )
 
+    entry.async_create_background_task(
+        hass,
+        async_register_with_ha_sentinel(hass, entry),
+        f"{entry.domain}_ha_sentinel_discovery",
+    )
     return True
 
 

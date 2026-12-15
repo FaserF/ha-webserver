@@ -2,15 +2,13 @@
   "domain": "webserver_app",
   "name": "Webserver App",
   "categories": [
+    "computers_network.nas_servers",
     "computers_network.monitoring"
   ],
   "codeowners": [
     "@FaserF"
   ],
   "config_flow": true,
-  "connectivity": [
-    "network"
-  ],
   "dependencies": [
     "hassio"
   ],
