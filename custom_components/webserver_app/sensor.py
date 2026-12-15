@@ -130,7 +130,9 @@ class WebserverAppSSLExpirySensor(WebserverAppSensor):
     @property
     def available(self) -> bool:
         """Return True if entity is available."""
-        return super().available and (self.coordinator.data or {}).get("ssl_enabled", False)
+        return super().available and (self.coordinator.data or {}).get(
+            "ssl_enabled", False
+        )
 
 
 class WebserverAppSSLDaysSensor(WebserverAppSensor):
@@ -158,7 +160,9 @@ class WebserverAppSSLDaysSensor(WebserverAppSensor):
     @property
     def available(self) -> bool:
         """Return True if entity is available."""
-        return super().available and (self.coordinator.data or {}).get("ssl_enabled", False)
+        return super().available and (self.coordinator.data or {}).get(
+            "ssl_enabled", False
+        )
 
 
 class WebserverAppConnectionsSensor(WebserverAppSensor):
@@ -200,7 +204,9 @@ class WebserverAppRequestsSensor(WebserverAppSensor):
     @property
     def native_value(self) -> int | None:
         """Return the total number of requests."""
-        return (self.coordinator.data or {}).get("total_accesses") or (self.coordinator.data or {}).get("total_handled_requests")
+        return (self.coordinator.data or {}).get("total_accesses") or (
+            self.coordinator.data or {}
+        ).get("total_handled_requests")
 
 
 class WebserverAppLogErrorsSensor(WebserverAppSensor):
@@ -228,7 +234,9 @@ class WebserverAppLogErrorsSensor(WebserverAppSensor):
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return the state attributes."""
-        return {"recent_errors": (self.coordinator.data or {}).get("log_errors_list", [])}
+        return {
+            "recent_errors": (self.coordinator.data or {}).get("log_errors_list", [])
+        }
 
 
 class WebserverAppLogWarningsSensor(WebserverAppSensor):
@@ -256,7 +264,11 @@ class WebserverAppLogWarningsSensor(WebserverAppSensor):
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return the state attributes."""
-        return {"recent_warnings": (self.coordinator.data or {}).get("log_warnings_list", [])}
+        return {
+            "recent_warnings": (self.coordinator.data or {}).get(
+                "log_warnings_list", []
+            )
+        }
 
 
 class WebserverAppNginxReadingSensor(WebserverAppSensor):
