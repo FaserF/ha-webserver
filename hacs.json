@@ -2,5 +2,6 @@
   "name": "Webserver App",
   "render_readme": true,
   "zip_release": true,
-  "filename": "webserver_app.zip"
+  "filename": "webserver_app.zip",
+  "homeassistant": "2026.12.0"
 }
