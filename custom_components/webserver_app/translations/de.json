@@ -30,6 +30,9 @@
     "abort": {
       "already_configured": "Gerät ist bereits konfiguriert",
       "not_supported": "Dieses Addon wird von Webserver App nicht unterstützt."
+    },
+    "progress": {
+      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft..."
     }
   },
   "options": {

@@ -30,6 +30,9 @@
     "abort": {
       "already_configured": "Device is already configured",
       "not_supported": "This addon is not supported by Webserver App."
+    },
+    "progress": {
+      "connecting": "Connecting and validating configuration..."
     }
   },
   "options": {
