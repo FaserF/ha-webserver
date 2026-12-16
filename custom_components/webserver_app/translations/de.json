@@ -12,10 +12,20 @@
       "hassio_confirm": {
         "title": "Webserver App über Supervisor konfigurieren",
         "description": "Möchtest du die Webserver App Integration für das Addon {addon} hinzufügen?"
+      },
+      "privacy": {
+        "title": "Datenverarbeitung & Datenschutz",
+        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
+        "data": {
+          "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie"
+        }
       }
     },
     "error": {
-      "cannot_connect": "Verbindung zum Webserver Addon fehlgeschlagen. Bitte stelle sicher, dass das Addon installiert und gestartet ist."
+      "cannot_connect": "Verbindung zum Webserver Addon fehlgeschlagen. Bitte stelle sicher, dass das Addon installiert und gestartet ist.",
+      "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren.",
+      "invalid_auth": "Ungültige Zugangsdaten.",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
     },
     "abort": {
       "already_configured": "Gerät ist bereits konfiguriert",
@@ -35,15 +45,29 @@
   },
   "entity": {
     "sensor": {
-      "ssl_expiry": { "name": "SSL Ablaufdatum" },
-      "ssl_days_remaining": { "name": "SSL Tage verbleibend" },
-      "active_connections": { "name": "Aktive Verbindungen" },
-      "total_requests": { "name": "Anfragen Gesamt" },
-      "log_errors": { "name": "Log Fehler" },
-      "log_warnings": { "name": "Log Warnungen" }
+      "ssl_expiry": {
+        "name": "SSL Ablaufdatum"
+      },
+      "ssl_days_remaining": {
+        "name": "SSL Tage verbleibend"
+      },
+      "active_connections": {
+        "name": "Aktive Verbindungen"
+      },
+      "total_requests": {
+        "name": "Anfragen Gesamt"
+      },
+      "log_errors": {
+        "name": "Log Fehler"
+      },
+      "log_warnings": {
+        "name": "Log Warnungen"
+      }
     },
     "button": {
-      "reload": { "name": "Webserver neu laden" }
+      "reload": {
+        "name": "Webserver neu laden"
+      }
     }
   }
 }

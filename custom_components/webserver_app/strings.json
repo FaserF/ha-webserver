@@ -12,10 +12,20 @@
       "hassio_confirm": {
         "title": "Configure Webserver App via Supervisor",
         "description": "Do you want to add the Webserver App integration for the addon {addon}?"
+      },
+      "privacy": {
+        "title": "Data Processing & Privacy",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "data": {
+          "privacy_accepted": "I understand and accept this data processing"
+        }
       }
     },
     "error": {
-      "cannot_connect": "Failed to connect to webserver add-on. Make sure the add-on is installed and started."
+      "cannot_connect": "Failed to connect to webserver add-on. Make sure the add-on is installed and started.",
+      "privacy_required": "Please confirm the data processing notice to continue.",
+      "invalid_auth": "Invalid authentication credentials.",
+      "unknown": "Unexpected error occurred."
     },
     "abort": {
       "already_configured": "Device is already configured",
@@ -35,15 +45,29 @@
   },
   "entity": {
     "sensor": {
-      "ssl_expiry": { "name": "SSL Expiry" },
-      "ssl_days_remaining": { "name": "SSL Days Remaining" },
-      "active_connections": { "name": "Active Connections" },
-      "total_requests": { "name": "Total Requests" },
-      "log_errors": { "name": "Log Errors" },
-      "log_warnings": { "name": "Log Warnings" }
+      "ssl_expiry": {
+        "name": "SSL Expiry"
+      },
+      "ssl_days_remaining": {
+        "name": "SSL Days Remaining"
+      },
+      "active_connections": {
+        "name": "Active Connections"
+      },
+      "total_requests": {
+        "name": "Total Requests"
+      },
+      "log_errors": {
+        "name": "Log Errors"
+      },
+      "log_warnings": {
+        "name": "Log Warnings"
+      }
     },
     "button": {
-      "reload": { "name": "Reload Webserver" }
+      "reload": {
+        "name": "Reload Webserver"
+      }
     }
   }
 }

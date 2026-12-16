@@ -11,13 +11,12 @@ from aiohasupervisor import SupervisorError
 from homeassistant.components.hassio import get_supervisor_client
 from homeassistant.config_entries import (
     ConfigEntry,
-    ConfigFlow,
     ConfigFlowResult,
-    OptionsFlow,
 )
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.service_info.hassio import HassioServiceInfo
 
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import (
     CONF_ADDON_SLUG,
     CONF_PORT,
@@ -35,7 +34,7 @@ def _base_addon_slug(slug: str) -> str:
     return base.removesuffix("-edge")
 
 
-class WebserverAppConfigFlow(ConfigFlow, domain=DOMAIN):
+class WebserverAppConfigFlow(BaseConfigFlow, domain=DOMAIN):
     """Handle a config flow for Webserver App."""
 
     VERSION = 1
@@ -99,7 +98,7 @@ class WebserverAppConfigFlow(ConfigFlow, domain=DOMAIN):
             if not errors:
                 await self.async_set_unique_id(f"{self._addon_slug}_{self._port}")
                 self._abort_if_unique_id_configured()
-                return self.async_create_entry(
+                return await self.async_finish_with_privacy(
                     title=f"Webserver ({self._addon_slug})", data=user_input
                 )
 
@@ -229,7 +228,7 @@ class WebserverAppConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Confirm hassio discovery."""
         if user_input is not None:
-            return self.async_create_entry(
+            return await self.async_finish_with_privacy(
                 title=f"Webserver ({self._addon_slug})",
                 data={
                     CONF_ADDON_SLUG: self._addon_slug,
@@ -250,7 +249,7 @@ class WebserverAppConfigFlow(ConfigFlow, domain=DOMAIN):
         return WebserverAppOptionsFlowHandler()
 
 
-class WebserverAppOptionsFlowHandler(OptionsFlow):
+class WebserverAppOptionsFlowHandler(BaseOptionsFlow):
     """Handle options flow for Webserver App integration."""
 
     async def async_step_init(
