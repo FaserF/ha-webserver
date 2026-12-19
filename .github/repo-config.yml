@@ -1,0 +1,43 @@
+type: ha-integration
+ha_integration:
+  domain: webserver_app
+  categories:
+  - computers_network.nas_servers
+  - computers_network.monitoring
+profile: full
+openhands:
+  enabled: true
+  auto_triage: true
+  interactive_commands: true
+code_review:
+  enabled: true
+releases:
+  enabled: true
+permissions:
+  allow_collaborators: true
+  public_actions:
+  - review
+  - help
+  restricted_actions:
+  - resolve
+  - autofix
+  - pause
+deprecated: false
+pages:
+  enabled: true
+sponsors:
+  enabled: true
+  github: FaserF
+  paypal: FaserF
+readme:
+  managed: true
+  owner: FaserF
+  repo_name: ha-webserver
+  title: Webserver App
+  tagline: HA integration to interact with webserver HA Apps (Apache2,nginx) for FaserF/hassio-addons
+  docs_url: https://faserf.github.io/ha-webserver/
+  banner:
+    mode: capsule
+  quick_links: true
+  show_support: true
+  show_agent_commands: true
