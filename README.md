@@ -49,35 +49,12 @@ A native, lightweight Home Assistant integration designed to monitor and manage 
 
 ---
 
-## ❤️ Support This Project
-
-> I maintain this integration in my **free time alongside my regular job** — bug hunting, new features, and testing on real hardware. Test devices cost money, and every donation helps me stay independent and free up more time for open-source work.
->
-> Donations are completely voluntary — but the more support I receive, the less I depend on other income sources and the more time I can realistically invest into these GitHub projects. 💪
-
-<div align="center">
-
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
-
-</div>
-
----
-
 ## 🔌 Recommended Hardware & Ecosystem Links
 
 | Device / Service | Integration Use Case | Link |
 | :--- | :--- | :--- |
 | **Home Assistant Green & Offizielle Smart-Home-Hardware** | Empfohlene Hardware-Basis für lokale Home Assistant Integrationen | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/ha-hardware) |
 | **Home Assistant Connect ZBT-1 (Zigbee / Thread)** | Lokales Zigbee2MQTT, ZHA & Matter-over-Thread Funknetz | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/ha-zigbee) |
-
----
-
-## 🧭 Quick Links
-
-| | | |
-| :--- | :--- | :--- |
-| [✨ Features](#-features) | [📦 Installation](#-installation) | [⚙️ Configuration](#️-configuration) |
-| [🧱 Supported Add-ons](#-supported-add-ons) | [🧑‍💻 Development](#-development) | [📄 License](#-license) |
 
 ---
 
@@ -114,23 +91,9 @@ A native, lightweight Home Assistant integration designed to monitor and manage 
 ---
 
 <!-- ha-marketplace:exclude-start -->
-## 📦 Installation
-
-### Home Assistant Marketplace (fka HACS) (Recommended)
-
-1. Open **Home Assistant Marketplace (fka HACS)** inside Home Assistant.
-2. Click the three dots in the top right corner and select **Custom repositories**.
-3. Add `FaserF/ha-webserver` as an **Integration** repository.
-4. Search for **Webserver App** and click **Download**.
-5. Restart Home Assistant.
-
----
-<!-- ha-marketplace:exclude-end -->
-
 ## ⚙️ Configuration
 
 Click the button below to start configuring the integration instantly:
-
 
 Alternatively, go to **Settings > Devices & Services**, click **Add Integration**, search for **Webserver App**, and select your add-on variant.
 
@@ -149,10 +112,6 @@ cd ha-webserver
 ```
 
 ---
-
-## 📄 License
-
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 <!-- readme:custom-end -->
 
 <!-- readme:install-start -->
@@ -183,7 +142,7 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 
 </div>
 
-More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+More sponsorship options: [https://github.com/sponsors/FaserF](https://github.com/sponsors/FaserF)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
