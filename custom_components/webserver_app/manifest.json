@@ -1,6 +1,9 @@
 {
   "domain": "webserver_app",
   "name": "Webserver App",
+  "after_dependencies": [
+    "hassio"
+  ],
   "categories": [
     "computers_network.nas_servers",
     "computers_network.monitoring"
@@ -13,7 +16,6 @@
     "network"
   ],
   "dependencies": [
-    "hassio",
     "http",
     "panel_custom"
   ],
