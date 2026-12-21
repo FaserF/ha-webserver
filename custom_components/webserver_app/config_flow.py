@@ -16,7 +16,12 @@ from homeassistant.config_entries import (
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.service_info.hassio import HassioServiceInfo
 
-from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
+from .config_flow_base import (
+    BaseConfigFlow,
+    BaseOptionsFlow,
+    build_number_selector,
+    build_select_selector,
+)
 from .const import (
     CONF_ADDON_SLUG,
     CONF_PORT,
@@ -135,17 +140,31 @@ class WebserverAppConfigFlow(BaseConfigFlow, domain=DOMAIN):
             {
                 vol.Required(
                     CONF_ADDON_SLUG, default=display_addons[0] if display_addons else ""
-                ): vol.In(display_addons),
-                vol.Required(CONF_PORT, default=DEFAULT_PORT): cv.port,
+                ): build_select_selector(display_addons),
+                vol.Required(CONF_PORT, default=DEFAULT_PORT): build_number_selector(1, 65535),
             }
         )
 
-        return self.async_show_form(
-            step_id="user",
-            data_schema=cast(Any, data_schema),
+        return self.async_show_start_screen(
+            cast(Any, data_schema),
             errors=errors,
             description_placeholders={"detected": ", ".join(display_addons)},
         )
+
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Handle reconfiguration of monitored webserver add-on port."""
+        entry = self._get_reconfigure_entry()
+        if user_input is not None:
+            return await self.async_reconfigure_entry(user_input)
+        schema = vol.Schema(
+            {
+                vol.Required(CONF_ADDON_SLUG, default=entry.data.get(CONF_ADDON_SLUG, "")): build_select_selector(SUPPORTED_ADDON_SLUGS),
+                vol.Required(CONF_PORT, default=int(entry.data.get(CONF_PORT, DEFAULT_PORT))): build_number_selector(1, 65535),
+            }
+        )
+        return self.async_show_form(step_id="reconfigure", data_schema=cast(Any, schema))
 
     async def async_step_hassio(
         self, discovery_info: HassioServiceInfo
@@ -263,8 +282,8 @@ class WebserverAppOptionsFlowHandler(BaseOptionsFlow):
             {
                 vol.Required(
                     "update_interval",
-                    default=self.config_entry.options.get("update_interval", 10),
-                ): vol.All(vol.Coerce(int), vol.Range(min=1, max=1440)),
+                    default=int(self.get_option("update_interval", 10)),
+                ): build_number_selector(1, 1440, step=1, unit="s"),
             }
         )
 

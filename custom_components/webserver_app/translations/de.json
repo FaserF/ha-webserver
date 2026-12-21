@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Webserver App konfigurieren",
-        "description": "Wähle das Addon aus, das du überwachen möchtest. Erkannt: {detected}",
+        "description": "{start_banner}\n\nWähle das Addon aus, das du überwachen möchtest. Erkannt: {detected}",
         "data": {
           "addon_slug": "Addon Slug",
           "port": "Lokaler Port"
@@ -15,7 +15,7 @@
       },
       "privacy": {
         "title": "Datenverarbeitung & Datenschutz",
-        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
+        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Externe APIs / Datenquellen:** {external_apis}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
         "data": {
           "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie"
         }
@@ -25,14 +25,26 @@
       "cannot_connect": "Verbindung zum Webserver Addon fehlgeschlagen. Bitte stelle sicher, dass das Addon installiert und gestartet ist.",
       "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren.",
       "invalid_auth": "Ungültige Zugangsdaten.",
-      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten.",
+      "timeout": "Zeitüberschreitung bei der Verbindung. Bitte erneut versuchen.",
+      "invalid_url": "Ungültiges URL-Format.",
+      "no_results": "Keine passenden Ergebnisse gefunden. Bitte Suche anpassen."
     },
     "abort": {
       "already_configured": "Gerät ist bereits konfiguriert",
-      "not_supported": "Dieses Addon wird von Webserver App nicht unterstützt."
+      "not_supported": "Dieses Addon wird von Webserver App nicht unterstützt.",
+      "reauth_successful": "Erneute Authentifizierung erfolgreich.",
+      "reconfigure_successful": "Konfiguration erfolgreich aktualisiert.",
+      "single_instance_allowed": "Es wird nur eine Instanz unterstützt.",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
     },
     "progress": {
-      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft..."
+      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft...",
+      "discovering": "Suche nach lokalen Diensten und Geräten...",
+      "searching": "Suche verfügbare Einträge...",
+      "validating": "Zugangsdaten werden geprüft und Metadaten geladen...",
+      "authenticating": "Authentifizierung läuft...",
+      "loading": "Optionen und Dienstfunktionen werden geladen..."
     }
   },
   "options": {
