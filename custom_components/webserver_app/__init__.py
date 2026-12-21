@@ -10,8 +10,8 @@ from homeassistant.core import HomeAssistant
 from . import config_flow  # noqa: F401
 from .const import DOMAIN
 from .coordinator import WebserverAppDataUpdateCoordinator
-from .ha_sentinel_discovery import async_register_with_ha_sentinel
 from .frontend import async_setup_frontend
+from .ha_sentinel_discovery import async_register_with_ha_sentinel
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -37,8 +37,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         async_register_with_ha_sentinel(hass, entry),
         f"{entry.domain}_ha_sentinel_discovery",
     )
-    show_sidebar = bool(entry.options.get('show_in_sidebar', False))
-    entry.async_on_unload(await async_setup_frontend(hass, show_in_sidebar=show_sidebar))
+    show_sidebar = bool(entry.options.get("show_in_sidebar", False))
+    entry.async_on_unload(
+        await async_setup_frontend(hass, show_in_sidebar=show_sidebar)
+    )
     return True
 
 
