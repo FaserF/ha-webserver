@@ -141,7 +141,9 @@ class WebserverAppConfigFlow(BaseConfigFlow, domain=DOMAIN):
                 vol.Required(
                     CONF_ADDON_SLUG, default=display_addons[0] if display_addons else ""
                 ): build_select_selector(display_addons),
-                vol.Required(CONF_PORT, default=DEFAULT_PORT): build_number_selector(1, 65535),
+                vol.Required(CONF_PORT, default=DEFAULT_PORT): build_number_selector(
+                    1, 65535
+                ),
             }
         )
 
@@ -160,11 +162,17 @@ class WebserverAppConfigFlow(BaseConfigFlow, domain=DOMAIN):
             return await self.async_reconfigure_entry(user_input)
         schema = vol.Schema(
             {
-                vol.Required(CONF_ADDON_SLUG, default=entry.data.get(CONF_ADDON_SLUG, "")): build_select_selector(SUPPORTED_ADDON_SLUGS),
-                vol.Required(CONF_PORT, default=int(entry.data.get(CONF_PORT, DEFAULT_PORT))): build_number_selector(1, 65535),
+                vol.Required(
+                    CONF_ADDON_SLUG, default=entry.data.get(CONF_ADDON_SLUG, "")
+                ): build_select_selector(SUPPORTED_ADDON_SLUGS),
+                vol.Required(
+                    CONF_PORT, default=int(entry.data.get(CONF_PORT, DEFAULT_PORT))
+                ): build_number_selector(1, 65535),
             }
         )
-        return self.async_show_form(step_id="reconfigure", data_schema=cast(Any, schema))
+        return self.async_show_form(
+            step_id="reconfigure", data_schema=cast(Any, schema)
+        )
 
     async def async_step_hassio(
         self, discovery_info: HassioServiceInfo
