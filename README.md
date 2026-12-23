@@ -64,6 +64,8 @@ HA integration to interact with webserver HA Apps (Apache2,nginx) for FaserF/has
 | `addon_slug` | `config:user` | `string/auto` | Addon Slug |
 | `port` | `config:user` | `string/auto` | Local Port |
 | `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `sentinel_issues_opt_in` | `config:privacy` | `string/auto` | Optional: Share redacted error & diagnostic reports via HA Sentinel |
+| `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
 | `update_interval` | `options:init` | `option` | Update Interval (minutes) |
 
 ## 🔗 Automatic FaserF Ecosystem Connectors
