@@ -14,6 +14,11 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
+try:
+    from homeassistant.helpers.update_coordinator import UpdateFailedUnreachable
+except ImportError:
+    UpdateFailedUnreachable = UpdateFailed  # type: ignore[misc,assignment]
+
 from .const import CONF_ADDON_SLUG, CONF_PORT, DEFAULT_PORT, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -154,6 +159,10 @@ class WebserverAppDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 await self._fetch_addon_logs(data)
 
             return data
+        except (TimeoutError, aiohttp.ClientError, SupervisorError) as err:
+            raise UpdateFailedUnreachable(
+                f"Error updating Webserver App data: {type(err).__name__}: {err}"
+            ) from err
         except Exception as err:
             raise UpdateFailed(f"Error updating Webserver App data: {err}") from err
 
