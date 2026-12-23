@@ -44,7 +44,7 @@ HA integration to interact with webserver HA Apps (Apache2,nginx) for FaserF/has
 - **Type:** `ha-integration`
 - **Repository:** `https://github.com/FaserF/ha-webserver`
 - **HA Domain:** `webserver_app` (`local_polling`)
-- **Detected CLI Flags:** 8 option(s)
+- **Detected CLI Flags:** 3 option(s)
 
 ## 📋 Prerequisites
 
