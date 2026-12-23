@@ -35,84 +35,54 @@ HA integration to interact with webserver HA Apps (Apache2,nginx) for FaserF/has
 [🛡️ Security](https://faserf.github.io/ha-webserver/security/)
 <!-- readme:docs-end -->
 
-<!-- readme:custom-start -->
-[![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-webserver/latest/webserver_app.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-webserver/releases)
-<!-- ha-marketplace:exclude-end -->
+<!-- readme:auto-start -->
 
-A native, lightweight Home Assistant integration designed to monitor and manage Apache2 and Nginx webserver add-ons. Automatically track operational metrics, monitor SSL certificate expiration, parse error logs, and restart add-ons directly from your Home Assistant dashboard.
+## 🏗️ Architecture Overview
 
-> [!IMPORTANT]
-> **Repository Migration Notice**  
-> This integration originally resided within the [FaserF/hassio-addons](https://github.com/FaserF/hassio-addons) repository. It has been migrated to this dedicated repository (`ha-webserver`) to facilitate cleaner release versioning, Home Assistant Marketplace (fka HACS) updates via release zips, and independent development.
+HA integration to interact with webserver HA Apps (Apache2,nginx) for FaserF/hassio-addons (`v1.1.1-dev0`)
 
----
+- **Type:** `ha-integration`
+- **Repository:** `https://github.com/FaserF/ha-webserver`
+- **HA Domain:** `webserver_app` (`local_polling`)
+- **Detected CLI Flags:** 3 option(s)
 
----
+## 📋 Prerequisites
 
-## 🔌 Recommended Hardware & Ecosystem Links
+- Home Assistant `2025.1.0+`
+- HACS / Home Assistant Marketplace (recommended) or manual copy
 
-| Device / Service | Integration Use Case | Link |
-| :--- | :--- | :--- |
-| **Home Assistant Green & Offizielle Smart-Home-Hardware** | Empfohlene Hardware-Basis für lokale Home Assistant Integrationen | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/ha-hardware) |
-| **Home Assistant Connect ZBT-1 (Zigbee / Thread)** | Lokales Zigbee2MQTT, ZHA & Matter-over-Thread Funknetz | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/ha-zigbee) |
+## 🚀 Quickstart
 
----
+1. Install via **Home Assistant Marketplace (fka HACS)** or copy `custom_components/webserver_app` into your HA `/config/custom_components/`.
+2. Restart Home Assistant.
+3. Go to **Settings → Devices & Services → Add Integration** and select **Webserver App**.
 
-## ✨ Features
-
-- **Automated Supervisor Discovery**:
-  - Dynamically detects supported local add-ons via the Home Assistant Supervisor internal API.
-  - Zero manual YAML configuration needed.
-- **Comprehensive Telemetry Sensors**:
-  - **Status**: Live operational tracker (`started`, `stopped`) with instant update notifications.
-  - **Performance Stats**: Real-time extraction of active network connections, server load, total accesses, and handled HTTP requests.
-  - **Detailed Webserver Metrics**: Optionally enable sensors for detailed Nginx connections (`Reading`, `Writing`, `Waiting`) or Apache2 status (`Idle Workers`, `Throughput` in B/s, `Request Rate` in req/s, and `Uptime`).
-  - **Log Diagnostics**: Proactively scans and aggregates critical add-on logs for `ERROR` and `WARNING` patterns.
-- **SSL Lifecycle Management**:
-  - Automatically loads and analyzes active local certificates (e.g. via `/ssl/`).
-  - Dedicated sensors expose absolute **SSL Expiration Date** alongside a countdown of **Remaining Valid Days**.
-- **Control & Recovery**:
-  - **Reload Button**: Native button entity allowing immediate restarts of add-on containers straight from the entity detail view.
-  - **Log Reset Button**: Easily clear/dismiss accumulated log errors and warnings from the entities.
-- **Advanced Observability**:
-  - Fully supports downloading JSON state maps directly inside Home Assistant via native **Diagnostics** integration.
-
----
-
-## 🧱 Supported Add-ons
-
-| Add-on Variant | Supported Internal Slugs |
-| :--- | :--- |
-| **[Apache2](https://github.com/FaserF/hassio-addons/tree/master/apache2)** | `apache2`, `apache2-edge` |
-| **[Apache2 Minimal](https://github.com/FaserF/hassio-addons/tree/master/apache2-minimal)** | `apache2-minimal`, `apache2-minimal-edge` |
-| **[Apache2 Minimal with MariaDB](https://github.com/FaserF/hassio-addons/tree/master/apache2-minimal-mariadb)** | `apache2-minimal-mariadb`, `apache2-minimal-mariadb-edge` |
-| **[Nginx](https://github.com/FaserF/hassio-addons/tree/master/nginx)** | `nginx`, `nginx-edge` |
-
----
-
-<!-- ha-marketplace:exclude-start -->
 ## ⚙️ Configuration
 
-Click the button below to start configuring the integration instantly:
+| Key | Scope | Type | Description |
+| :--- | :--- | :--- | :--- |
+| `addon_slug` | `config:user` | `string/auto` | Addon Slug |
+| `port` | `config:user` | `string/auto` | Local Port |
+| `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `update_interval` | `options:init` | `option` | Update Interval (minutes) |
 
-Alternatively, go to **Settings > Devices & Services**, click **Add Integration**, search for **Webserver App**, and select your add-on variant.
+## 🔗 Automatic FaserF Ecosystem Connectors
 
----
+| Connector | Protocol | Integration |
+| :--- | :--- | :--- |
+| **Home Assistant Supervisor / Core** | `native` | Standardized `faserf-ha-templates` / `faserf-addon-sdk` lifecycle & repairs |
 
-## 🧑‍💻 Development
+## 🛠️ Troubleshooting
 
-### Setup Environment
+- `cannot_connect`: Failed to connect to webserver add-on. Make sure the add-on is installed and started.
+- `invalid_auth`: Invalid authentication credentials.
+- `invalid_url`: Invalid URL format.
+- `no_results`: No matching results found. Please adjust your search.
+- `privacy_required`: Please confirm the data processing notice to continue.
+- `timeout`: Connection timed out. Please try again.
+- `unknown`: Unexpected error occurred.
 
-This integration is developed using standard Home Assistant custom component testing tooling.
-
-```bash
-# Clone the repository
-git clone https://github.com/FaserF/ha-webserver.git
-cd ha-webserver
-```
-
----
-<!-- readme:custom-end -->
+<!-- readme:auto-end -->
 
 <!-- readme:install-start -->
 <!-- ha-marketplace:exclude-start -->
