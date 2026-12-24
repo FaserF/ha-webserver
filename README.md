@@ -28,9 +28,9 @@ HA integration to interact with webserver HA Apps (Apache2,nginx) for FaserF/has
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
-## 📖 Documentation & Guides
+## 📖 Website, Live Demo & Documentation
 
-> Browse the interactive documentation UI at **[https://faserf.github.io/ha-webserver/](https://faserf.github.io/ha-webserver/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Explore the website & interactive documentation at **[https://faserf.github.io/ha-webserver/](https://faserf.github.io/ha-webserver/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
 
 [🛡️ Security](https://faserf.github.io/ha-webserver/security/)
 <!-- readme:docs-end -->
