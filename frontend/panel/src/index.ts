@@ -1,12 +1,21 @@
-import { customElement } from "lit/decorators.js";
+import { state, customElement } from "lit/decorators.js";
 import repoMeta from "virtual:ha-repo-meta";
-import { HaPanelBase, type HaRepoMeta } from "@faserf/ha-ui";
+import {
+  HaPanelBase,
+  haStandardPanelStyles,
+  type HaRepoMeta,
+  type StandardPanelOptions,
+} from "@faserf/ha-ui";
 import { renderCustomView } from "./views/custom-view";
 import { renderHomeView } from "./views/home-view";
 
+type PanelSection = NonNullable<StandardPanelOptions["activeSection"]>;
+
 @customElement("webserver-app-panel")
 export class HaIntegrationPanel extends HaPanelBase {
-  static styles = [...HaPanelBase.baseStyles];
+  static styles = [...HaPanelBase.baseStyles, haStandardPanelStyles];
+
+  @state() private _stdSection: PanelSection = "status";
 
   protected get repoMeta(): HaRepoMeta {
     return repoMeta;
@@ -17,6 +26,16 @@ export class HaIntegrationPanel extends HaPanelBase {
   }
 
   protected renderCustomSection() {
-    return renderCustomView(repoMeta);
+    return renderCustomView(this.hass, repoMeta, {
+      activeSection: this._stdSection,
+      onSectionChange: (section) => {
+        this._stdSection = section;
+      },
+      onRefresh: () => {
+        void this.hass?.callService?.("homeassistant", "update_entity", {});
+        this.requestUpdate();
+      },
+      onOpenConfig: () => this._openSystem("config"),
+    });
   }
 }

@@ -1,0 +1,44 @@
+{
+  "entity": {
+    "sensor": {
+      "status": {
+        "default": "mdi:server"
+      },
+      "active_connections": {
+        "default": "mdi:account-network"
+      },
+      "cache_hit_ratio": {
+        "default": "mdi:cached"
+      },
+      "errors_4xx": {
+        "default": "mdi:alert-circle"
+      },
+      "errors_5xx": {
+        "default": "mdi:alert"
+      },
+      "bytes_in": {
+        "default": "mdi:arrow-down-bold"
+      },
+      "bytes_out": {
+        "default": "mdi:arrow-up-bold"
+      },
+      "uptime": {
+        "default": "mdi:clock-outline"
+      },
+      "bandwidth": {
+        "default": "mdi:transfer"
+      },
+      "requests_per_second": {
+        "default": "mdi:speedometer"
+      }
+    },
+    "button": {
+      "refresh": {
+        "default": "mdi:refresh"
+      },
+      "reload": {
+        "default": "mdi:reload"
+      }
+    }
+  }
+}
