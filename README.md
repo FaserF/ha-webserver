@@ -1,14 +1,14 @@
 <!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=Webserver%20App&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=HA%20integration%20to%20interact%20with%20webserver%20HA%20Apps%20%28Apache2%2Cnginx%29%20for%20FaserF/hassio-addons&descAlignY=68&descSize=18" alt="Webserver App Banner" width="100%">
+  <img src="https://opengraph.githubassets.com/1/FaserF/ha-webserver" alt="Webserver App Banner" width="100%">
 </p>
 <!-- ha-marketplace:exclude-end -->
 
 # Webserver App
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/ha-webserver/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-webserver/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/FaserF/ha-webserver/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/ha-webserver/actions/workflows/ci.yml)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-webserver/latest/webserver_app.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-webserver/releases)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-webserver?style=flat-square)](https://github.com/FaserF/ha-webserver/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-webserver.svg?style=flat-square)](LICENSE)
@@ -21,10 +21,7 @@ HA integration to interact with webserver HA Apps (Apache2,nginx) for FaserF/has
 
 ## 🧭 Quick Links
 
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [📖 Docs](https://faserf.github.io/ha-webserver/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-webserver/issues) |
-| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+[📖 Docs](https://faserf.github.io/ha-webserver/) · [✨ Features](#-features) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-webserver/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
