@@ -19,7 +19,17 @@ REDACT_KEYS = {
     "token",
     "password",
     "secret",
+    "api_key",
+    "ip",
+    "client_ip",
+    "host",
+    "hostname",
+    "domain",
+    "email",
+    "recent_errors",
+    "recent_warnings",
 }
+ISSUE_KEYS_TO_REDACT = REDACT_KEYS | {"entry_title"}
 
 
 def _to_json_safe(obj: Any) -> Any:
@@ -48,7 +58,6 @@ async def async_get_config_entry_diagnostics(
 
     diag: dict[str, Any] = {
         "config_entry": {
-            "title": entry.title,
             "data": async_redact_data(dict(entry.data), REDACT_KEYS),
             "options": async_redact_data(dict(entry.options), REDACT_KEYS),
             "domain": entry.domain,
@@ -60,7 +69,9 @@ async def async_get_config_entry_diagnostics(
         diag["coordinator"] = {
             "last_update_success": coordinator.last_update_success,
             "addon_slug": coordinator.addon_slug,
-            "data": _to_json_safe(coordinator.data) if coordinator.data else None,
+            "data": async_redact_data(_to_json_safe(coordinator.data), REDACT_KEYS)
+            if coordinator.data
+            else None,
         }
     else:
         diag["coordinator"] = "Coordinator not initialized"

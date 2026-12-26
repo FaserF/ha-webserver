@@ -13,6 +13,7 @@ from .const import DOMAIN
 from .coordinator import WebserverAppDataUpdateCoordinator
 from .frontend import async_setup_frontend
 from .ha_sentinel_discovery import async_register_with_ha_sentinel
+from .pii_migration import async_sanitize_entry_and_registry
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -21,6 +22,7 @@ PLATFORMS = ["sensor", "button", Platform.UPDATE]
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Webserver App from a config entry."""
+    await async_sanitize_entry_and_registry(hass, entry, "Webserver App")
     coordinator = WebserverAppDataUpdateCoordinator(hass, entry)
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator

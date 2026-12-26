@@ -212,6 +212,8 @@ class WebserverAppRequestsSensor(WebserverAppSensor):
 class WebserverAppLogErrorsSensor(WebserverAppSensor):
     """Sensor for log errors."""
 
+    _unrecorded_attributes = frozenset({"recent_errors"})
+
     def __init__(self, coordinator: WebserverAppDataUpdateCoordinator) -> None:
         """Initialize."""
         super().__init__(
@@ -241,6 +243,8 @@ class WebserverAppLogErrorsSensor(WebserverAppSensor):
 
 class WebserverAppLogWarningsSensor(WebserverAppSensor):
     """Sensor for log warnings."""
+
+    _unrecorded_attributes = frozenset({"recent_warnings"})
 
     def __init__(self, coordinator: WebserverAppDataUpdateCoordinator) -> None:
         """Initialize."""
