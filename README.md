@@ -1,50 +1,44 @@
 <!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=Webserver%20App&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=HA%20integration%20to%20interact%20with%20webserver%20HA%20Apps%20%28Apache2%2Cnginx%29%20for%20FaserF/hassio-addons&descAlignY=68&descSize=18" alt="Webserver App Banner" width="100%">
+  <img src="https://opengraph.githubassets.com/1/FaserF/ha-webserver" alt="Webserver App Banner" width="100%">
 </p>
 <!-- ha-marketplace:exclude-end -->
 
 # Webserver App
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/ha-webserver/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-webserver/actions/workflows/ci.yml)
-[![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-webserver/latest/webserver_app.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-webserver/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/FaserF/ha-webserver/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/ha-webserver/actions/workflows/ci.yml)
+[![Downloads](https://img.shields.io/github/downloads/FaserF/ha-webserver/latest/webserver_app.zip?label=Downloads&style=flat-square)](https://github.com/FaserF/ha-webserver/releases)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-webserver?style=flat-square)](https://github.com/FaserF/ha-webserver/releases)
-[![License](https://img.shields.io/github/license/FaserF/ha-webserver.svg?style=flat-square)](LICENSE)
-[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-webserver&category=integration)
+[![License](https://img.shields.io/github/license/FaserF/ha-webserver?style=flat-square)](LICENSE)
+[![Home Assistant Marketplace](https://img.shields.io/badge/HA-Marketplace-blue?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-webserver&category=integration)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=webserver_app)
-[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/ha-webserver/)
+[![Documentation](https://img.shields.io/badge/docs-Documentation-blue?style=flat-square)](https://faserf.github.io/ha-webserver/)
 <!-- ha-marketplace:exclude-end -->
 
 HA integration to interact with webserver HA Apps (Apache2,nginx) for FaserF/hassio-addons
 
 ## 🧭 Quick Links
 
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [📖 Docs](https://faserf.github.io/ha-webserver/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-webserver/issues) |
-| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+[📖 Docs](https://faserf.github.io/ha-webserver/) · [🚀 Quickstart](#-quickstart) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-webserver/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
 ## 📖 Website, Live Demo & Documentation
 
-> Explore the website & interactive documentation at **[https://faserf.github.io/ha-webserver/](https://faserf.github.io/ha-webserver/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Explore the documentation at **[https://faserf.github.io/ha-webserver/](https://faserf.github.io/ha-webserver/)** — configuration guides, usage examples, and troubleshooting.
 
 [🛡️ Security](https://faserf.github.io/ha-webserver/security/)
 <!-- readme:docs-end -->
 
 <!-- readme:auto-start -->
 
-## 🏗️ Architecture Overview
+## 🏗️ Overview
 
-HA integration to interact with webserver HA Apps (Apache2,nginx) for FaserF/hassio-addons (`v1.1.1-dev0`)
+HA integration to interact with webserver HA Apps (Apache2,nginx) for FaserF/hassio-addons
 
-- **Type:** `ha-integration`
-- **Repository:** `https://github.com/FaserF/ha-webserver`
-- **HA Domain:** `webserver_app` (`local_polling`)
-- **Detected CLI Flags:** 3 option(s)
+- **Home Assistant Domain:** `webserver_app` (`local_polling`)
 
 ## 📋 Prerequisites
 
@@ -53,7 +47,7 @@ HA integration to interact with webserver HA Apps (Apache2,nginx) for FaserF/has
 
 ## 🚀 Quickstart
 
-1. Install via **Home Assistant Marketplace (fka HACS)** or copy `custom_components/webserver_app` into your HA `/config/custom_components/`.
+1. Install via **Home Assistant Marketplace** or copy `custom_components/webserver_app` into your HA `/config/custom_components/`.
 2. Restart Home Assistant.
 3. Go to **Settings → Devices & Services → Add Integration** and select **Webserver App**.
 
@@ -68,9 +62,9 @@ HA integration to interact with webserver HA Apps (Apache2,nginx) for FaserF/has
 | `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
 | `update_interval` | `options:init` | `option` | Update Interval (minutes) |
 
-## 🔗 Automatic FaserF Ecosystem Connectors
+## 🔌 Integrations & Protocols
 
-| Connector | Protocol | Integration |
+| Integration | Protocol | Description |
 | :--- | :--- | :--- |
 | **Home Assistant Supervisor / Core** | `native` | Standardized `faserf-ha-templates` / `faserf-addon-sdk` lifecycle & repairs |
 
@@ -118,14 +112,6 @@ More sponsorship options: [https://github.com/sponsors/FaserF](https://github.co
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
-## 🤖 Autonomous Agent Commands
-
-Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
-
-- `@faserf-hermes-agent review` — Request an on-demand automated code review.
-- `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
-- `@faserf-hermes-agent help` — Display supported commands and capabilities.
-
 ## 🤝 Contributing
 
 Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/ha-webserver/issues).
