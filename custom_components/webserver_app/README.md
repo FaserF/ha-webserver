@@ -28,10 +28,10 @@ A native, lightweight Home Assistant integration designed to seamlessly monitor 
 
 | Add-on Variant                                                                                                  | Supported Internal Slugs                                  |
 | :-------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------- |
-| **[Apache2](https://github.com/FaserF/hassio-addons/tree/master/apache2)**                                      | `apache2`, `apache2-edge`                                 |
-| **[Apache2 Minimal](https://github.com/FaserF/hassio-addons/tree/master/apache2-minimal)**                      | `apache2-minimal`, `apache2-minimal-edge`                 |
-| **[Apache2 Minimal with MariaDB](https://github.com/FaserF/hassio-addons/tree/master/apache2-minimal-mariadb)** | `apache2-minimal-mariadb`, `apache2-minimal-mariadb-edge` |
-| **[Nginx](https://github.com/FaserF/hassio-addons/tree/master/nginx)**                                          | `nginx`, `nginx-edge`                                     |
+| **[Apache2](https://faserf.github.io/hassio-addons/store/apache2/)**                                      | `apache2`, `apache2-edge`                                 |
+| **[Apache2 Minimal](https://faserf.github.io/hassio-addons/store/apache2-minimal/)**                      | `apache2-minimal`, `apache2-minimal-edge`                 |
+| **[Apache2 Minimal with MariaDB](https://faserf.github.io/hassio-addons/store/apache2-minimal-mariadb/)** | `apache2-minimal-mariadb`, `apache2-minimal-mariadb-edge` |
+| **[Nginx](https://faserf.github.io/hassio-addons/store/nginx/)**                                          | `nginx`, `nginx-edge`                                     |
 
 ## 🚀 Installation & Setup
 

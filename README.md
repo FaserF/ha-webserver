@@ -21,7 +21,7 @@ HA integration to interact with webserver HA Apps (Apache2,nginx) for FaserF/has
 
 ## 🧭 Quick Links
 
-[📖 Docs](https://faserf.github.io/ha-webserver/) · [🚀 Quickstart](#-quickstart) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-webserver/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
+[📖 Docs](https://faserf.github.io/ha-webserver/) · [🚀 Quickstart](#-quickstart) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-webserver/issues) · [🏠 All HA Projects](https://faserf.github.io/hassio-addons/store/) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
@@ -91,10 +91,25 @@ HA integration to interact with webserver HA Apps (Apache2,nginx) for FaserF/has
 3. Download the integration and restart Home Assistant.
 4. Add the integration via **Settings → Devices & Services → Add Integration** (`webserver_app`).
 
-> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://fabiseitz.de/ha](https://fabiseitz.de/ha)
+> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://faserf.github.io/hassio-addons/store/](https://faserf.github.io/hassio-addons/store/)
 
 <!-- ha-marketplace:exclude-end -->
 <!-- readme:install-end -->
+
+<!-- readme:ecosystem-start -->
+## 🌐 FaserF Ecosystem
+
+This integration works together with these FaserF Home Assistant companions (browse all in the **[Unified HA Store](https://faserf.github.io/hassio-addons/store/)**):
+
+| Companion | Type | Links |
+| :--- | :--- | :--- |
+| **Apache2** — Apache2 webserver app | HA App (Add-on) | [Store Page](https://faserf.github.io/hassio-addons/store/apache2/) · [YAML Configurator](https://faserf.github.io/hassio-addons/demo/?addon=apache2) · [Open in HA](https://my.home-assistant.io/redirect/supervisor_addon/?addon=605cee21_apache2) |
+| **Apache2 Minimal** — Apache2 Minimal app | HA App (Add-on) | [Store Page](https://faserf.github.io/hassio-addons/store/apache2-minimal/) · [YAML Configurator](https://faserf.github.io/hassio-addons/demo/?addon=apache2-minimal) · [Open in HA](https://my.home-assistant.io/redirect/supervisor_addon/?addon=605cee21_apache2-minimal) |
+| **Apache2 Minimal with MariaDB Client** — Apache2 Minimal + MariaDB app | HA App (Add-on) | [Store Page](https://faserf.github.io/hassio-addons/store/apache2-minimal-mariadb/) · [YAML Configurator](https://faserf.github.io/hassio-addons/demo/?addon=apache2-minimal-mariadb) · [Open in HA](https://my.home-assistant.io/redirect/supervisor_addon/?addon=605cee21_apache2-minimal-mariadb) |
+| **NGINX** — NGINX webserver app | HA App (Add-on) | [Store Page](https://faserf.github.io/hassio-addons/store/nginx/) · [YAML Configurator](https://faserf.github.io/hassio-addons/demo/?addon=nginx) · [Open in HA](https://my.home-assistant.io/redirect/supervisor_addon/?addon=605cee21_nginx) |
+
+[Store Listing](https://faserf.github.io/hassio-addons/store/ha-webserver/) · [Browse All HA Apps & Integrations](https://faserf.github.io/hassio-addons/store/) · [Optional: HA Sentinel Docs](https://faserf.github.io/ha-sentinel/)
+<!-- readme:ecosystem-end -->
 
 <!-- readme:support-start -->
 ## ❤️ Support This Project
