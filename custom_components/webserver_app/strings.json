@@ -7,6 +7,10 @@
         "data": {
           "addon_slug": "Addon Slug",
           "port": "Local Port"
+        },
+        "data_description": {
+          "addon_slug": "Supervisor add-on slug of the Webserver app.",
+          "port": "TCP port used to connect to the service."
         }
       },
       "hassio_confirm": {
@@ -20,6 +24,11 @@
           "privacy_accepted": "I understand and accept this data processing",
           "sentinel_issues_opt_in": "Optional: Share redacted error & diagnostic reports via HA Sentinel",
           "sentinel_analytics_opt_in": "Optional: Share anonymous usage counters via HA Sentinel"
+        },
+        "data_description": {
+          "privacy_accepted": "Confirm that you reviewed how this integration processes data.",
+          "sentinel_issues_opt_in": "Optionally share redacted error and diagnostic reports with HA Sentinel.",
+          "sentinel_analytics_opt_in": "Optionally share anonymous usage counters with HA Sentinel."
         }
       }
     },
@@ -63,8 +72,14 @@
             "description": "Optional GitHub API token for higher rate limits (5,000 req/h). If HA Sentinel is installed and connected to GitHub, it is used automatically.",
             "data": {
               "github_token": "GitHub Personal Access Token (optional override)"
+            },
+            "data_description": {
+              "github_token": "Optional GitHub Personal Access Token to raise API rate limits for update checks."
             }
           }
+        },
+        "data_description": {
+          "update_interval": "Polling interval between automatic updates."
         }
       }
     }
